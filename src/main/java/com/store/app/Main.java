@@ -7,7 +7,7 @@ import com.store.util.DatabaseConnection;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
-import java.util.stream.Collectors; // Necesario para 'Collectors.toList()' en versiones de Java < 16
+import java.util.stream.Collectors;
 
 public class Main {
     private static Scanner scanner = new Scanner(System.in);
@@ -19,7 +19,6 @@ public class Main {
 
         mostrarMenuPrincipal();
 
-        // Cierre de la conexión al finalizar el programa
         try {
             DatabaseConnection.closeConnection();
         } catch (SQLException e) {
@@ -41,7 +40,6 @@ public class Main {
             System.out.println("0. Salir");
             System.out.print("Selecciona una opcion: ");
 
-            // Asumiendo que leerEntero maneja el bucle de error de formato.
             opcion = leerEntero();
 
             switch (opcion) {
@@ -179,7 +177,7 @@ public class Main {
                 return;
             }
 
-            // Mostrar datos actuales (Mantenido)
+
             System.out.println("\nDATOS ACTUALES:");
             System.out.println("┌────────────────────────────────────────────────────────┐");
             System.out.printf("│ Nombre:      %-43s │\n", productoExistente.getName());
@@ -214,7 +212,7 @@ public class Main {
                 }
             }
 
-            // Stock
+
             System.out.print("Nuevo stock [" + productoExistente.getStock() + "]: ");
             String stockInput = scanner.nextLine();
             if (!stockInput.trim().isEmpty()) {
@@ -230,7 +228,7 @@ public class Main {
                 }
             }
 
-            // Categoria y Descripción (Mantenido)
+
             System.out.print("Nueva categoria [" + productoExistente.getCategory() + "]: ");
             String nuevaCategoria = scanner.nextLine();
             if (!nuevaCategoria.trim().isEmpty()) {
@@ -243,7 +241,7 @@ public class Main {
                 productoExistente.setDescription(nuevaDescripcion);
             }
 
-            // Confirmar actualizacion
+
             System.out.print("\n¿Está seguro de actualizar el producto? (s/n): ");
             String confirmacion = scanner.nextLine();
 
@@ -277,7 +275,7 @@ public class Main {
                 return;
             }
 
-            // ... (Impresión del producto a eliminar mantenido)
+
             System.out.println("\nPRODUCTO A ELIMINAR:");
             System.out.println("┌────────────────────────────────────────────────────────┐");
             System.out.printf("│ Nombre:      %-43s │\n", producto.getName());
@@ -312,7 +310,7 @@ public class Main {
         try {
             List<Product> productos = productDAO.getAllProducts();
 
-            // Usamos Collectors.toList() para compatibilidad
+
             List<Product> productosFiltrados = productos.stream()
                     .filter(p -> p.getCategory().toLowerCase().contains(categoria.toLowerCase()))
                     .collect(Collectors.toList());
@@ -320,7 +318,7 @@ public class Main {
             if (productosFiltrados.isEmpty()) {
                 System.out.println("No hay productos en la categoria: " + categoria);
             } else {
-                // ... (Impresión de la tabla filtrada mantenido)
+
                 System.out.println("\nProductos en categoria '" + categoria + "': " + productosFiltrados.size());
                 System.out.println("┌─────┬──────────────────────────┬──────────┬───────┬────────────────────────────┐");
                 System.out.println("│ ID  │ Nombre                   │ Precio   │ Stock │ Descripción                │");
@@ -342,9 +340,6 @@ public class Main {
         }
     }
 
-    // =========================================================================
-    // MODIFICADO: Métodos auxiliares con DO-WHILE para evitar 'while(true)'
-    // =========================================================================
 
     private static int leerEntero() {
         boolean entradaValida = false;
